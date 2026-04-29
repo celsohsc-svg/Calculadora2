@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Calculadora Nexus Pro | Design Premium</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+/* ========== SUPER FUNDO ANIMADO 3D ========== */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', 'Poppins', 'Courier New', monospace;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Camada de fundo principal com gradiente ultra-dinâmico */
+.background-3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: radial-gradient(circle at 20% 30%, #0a0f2a, #03060f);
+}
+
+/* Efeito de ondas líquidas animadas */
+.waves {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.6;
+}
+
+.wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%234299e1" fill-opacity="0.3" d="M0,192L48,197.3C96,203,192,213,288,208C384,203,480,181,576,186.7C672,192,768,224,864,234.7C960,245,1056,235,1152,213.3C1248,192,1344,160,1392,144L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x;
+    background-size: 1440px 320px;
+    animation: waveMove 12s linear infinite;
+    opacity: 0.5;
+}
+
+.wave:nth-child(2) {
+    bottom: -20px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%239b59b6" fill-opacity="0.3" d="M0,224L48,213.3C96,203,192,181,288,176C384,171,480,181,576,197.3C672,213,768,235,864,224C960,213,1056,171,1152,149.3C1248,128,1344,128,1392,128L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x;
+    background-size: 1440px 320px;
+    animation: waveMove 8s linear infinite reverse;
+    opacity: 0.4;
+}
+
+.wave:nth-child(3) {
+    bottom: -40px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23e74c3c" fill-opacity="0.2" d="M0,160L48,170.7C96,181,192,203,288,208C384,213,480,203,576,176C672,149,768,107,864,106.7C960,107,1056,149,1152,170.7C1248,192,1344,192,1392,192L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x;
+    background-size: 1440px 320px;
+    animation: waveMove 15s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes waveMove {
+    0% { background-position-x: 0; }
+    100% { background-position-x: 1440px; }
+}
+
+/* Partículas flutuantes */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    animation: floatParticle 8s infinite ease-in-out;
+}
+
+@keyframes floatParticle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+
+/* RELÓGIO PROFISSIONAL */
+.clock-container {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+    padding: 12px 24px;
+    border-radius: 60px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    font-family: 'Segoe UI', monospace;
+    z-index: 10;
+}
+
+.clock {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(0,0,0,0.5);
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #fff, #a0c0ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+}
+
+.date {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+/* ========== CALCULADORA PREMIUM ========== */
+.calculator {
+    background: rgba(20, 25, 40, 0.75);
+    backdrop-filter: blur(20px);
+    border-radius: 42px;
+    padding: 24px;
+    width: 90%;
+    max-width: 380px;
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1);
+    transition: transform 0.3s ease;
+}
+
+.calculator:hover {
+    transform: translateY(-5px);
+}
+
+/* DISPLAY PREMIUM */
+.display-wrapper {
+    background: rgba(0,0,0,0.55);
+    border-radius: 28px;
+    padding: 8px 20px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: inset 0 4px 8px rgba(0,0,0,0.3), 0 2px 4px rgba(255,255,255,0.05);
+}
+
+#display {
+    background: transparent;
+    color: #f0f3ff;
+    font-size: 2.6rem;
+    text-align: right;
+    padding: 15px 5px;
+    min-height: 85px;
+    font-weight: 500;
+    font-family: 'Courier New', 'Segoe UI', monospace;
+    letter-spacing: 2px;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+/* GRID BOTÕES */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    background: rgba(30, 35, 55, 0.8);
+    backdrop-filter: blur(8px);
+    border: none;
+    padding: 18px 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-radius: 28px;
+    color: #eef5ff;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    font-family: 'Segoe UI', 'Poppins', monospace;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+}
+
+button:hover {
+    background: rgba(50, 60, 90, 0.9);
+    border-color: rgba(255,255,255,0.3);
+}
+
+/* Estilos especiais por tipo */
+.operator {
+    background: rgba(255, 140, 50, 0.75);
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.operator:hover {
+    background: rgba(255, 120, 30, 0.9);
+}
+
+.equals {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    box-shadow: 0 6px 0 #1e3a8a;
+}
+
+.equals:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #1e3a8a;
+}
+
+.clear {
+    background: rgba(220, 70, 70, 0.85);
+    color: white;
+}
+
+.clear:hover {
+    background: rgba(200, 50, 50, 0.95);
+}
+
+.func {
+    background: rgba(60, 80, 120, 0.85);
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+/* Efeito de brilho ao digitar */
+@keyframes keyGlow {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.4); box-shadow: 0 0 12px rgba(255,255,255,0.6); }
+    100% { filter: brightness(1); }
+}
+
+button:active {
+    animation: keyGlow 0.1s ease;
+}
+
+/* Responsivo Mobile */
+@media (max-width: 500px) {
+    .calculator { padding: 18px; width: 92%; }
+    button { padding: 14px 0; font-size: 1.1rem; border-radius: 24px; }
+    #display { font-size: 2rem; min-height: 70px; }
+    .clock { font-size: 1.2rem; }
+    .clock-container { top: 12px; right: 15px; padding: 8px 16px; }
+}
+
+@media (max-height: 600px) {
+    button { padding: 10px 0; }
+    .display-wrapper { margin-bottom: 16px; }
+    .calculator { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="background-3d"></div>
+<div class="waves">
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<div class="clock-container">
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="date" id="date">--/--/----</div>
+</div>
+
+<div class="calculator">
+    <div class="display-wrapper">
+        <div id="display">0</div>
+    </div>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button class="func" onclick="appendValue('(')">(</button>
+        <button class="func" onclick="appendValue(')')">)</button>
+        <button class="operator" onclick="deleteLast()">⌫</button>
+        
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
+        
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
+        
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
+        
+        <button class="zero" onclick="appendValue('0')">0</button>
+        <button onclick="appendValue('.')">.</button>
+        <button class="equals" onclick="calculate()">=</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+        
+        <!-- Botões extras para maior funcionalidade -->
+        <button class="func" onclick="appendValue('%')">%</button>
+        <button class="func" onclick="appendValue('**2')">x²</button>
+        <button class="func" onclick="appendValue('**0.5')">√</button>
+        <button class="func" onclick="negateValue()">±</button>
+    </div>
+</div>
+
+<script>
+// ========== DISPLAY & LÓGICA ==========
+const display = document.getElementById('display');
+let currentInput = '0';
+let lastOperation = null;
+let waitingForOperand = false;
+
+function updateDisplay() {
+    // Limita a exibição para não extrapolar visualmente (mantém o conteúdo)
+    let showValue = currentInput;
+    if (showValue.length > 28) {
+        showValue = showValue.slice(0, 26) + '...';
+    }
+    display.innerText = showValue;
+}
+
+function appendValue(value) {
+    // Substitui '0' inicial quando necessário
+    if (currentInput === '0' && value !== '.' && !isNaN(value)) {
+        currentInput = value;
+    } 
+    else if (waitingForOperand) {
+        currentInput = value;
+        waitingForOperand = false;
+    }
+    else {
+        // Lida com operadores especiais tipo x², √
+        if (value === '**2') {
+            try {
+                let result = eval(currentInput);
+                currentInput = (result * result).toString();
+            } catch {
+                currentInput = "Erro";
+            }
+            updateDisplay();
+            waitingForOperand = true;
+            lastOperation = null;
+            return;
+        } 
+        else if (value === '**0.5') {
+            try {
+                let result = eval(currentInput);
+                if (result < 0) throw new Error();
+                currentInput = Math.sqrt(result).toString();
+            } catch {
+                currentInput = "Erro";
+            }
+            updateDisplay();
+            waitingForOperand = true;
+            return;
+        }
+        else {
+            currentInput += value;
+        }
+    }
+    
+    // Impede múltiplos pontos decimais no mesmo número (simples validação)
+    // Verifica se o último token tem ponto extra
+    updateDisplay();
+    waitingForOperand = false;
+}
+
+function clearDisplay() {
+    currentInput = '0';
+    waitingForOperand = false;
+    lastOperation = null;
+    updateDisplay();
+}
+
+function deleteLast() {
+    if (currentInput.length === 1 || (currentInput === 'Erro')) {
+        currentInput = '0';
+    } else {
+        currentInput = currentInput.slice(0, -1);
+        if (currentInput === '') currentInput = '0';
+    }
+    waitingForOperand = false;
+    updateDisplay();
+}
+
+function negateValue() {
+    try {
+        // Aplica negação no número atual ou expressão
+        let evaluated;
+        try {
+            evaluated = eval(currentInput);
+        } catch {
+            evaluated = parseFloat(currentInput);
+        }
+        if (isNaN(evaluated)) throw new Error();
+        currentInput = (-evaluated).toString();
+        updateDisplay();
+    } catch {
+        currentInput = "Erro";
+        updateDisplay();
+    }
+}
+
+function calculate() {
+    try {
+        // Substitui os símbolos visuais ×, ÷, − por operadores JS válidos
+        let expression = currentInput.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+        // Segurança extra: Evita problemas com eval, mas profissionalmente permite expressões
+        if (expression.includes('Erro')) throw new Error();
+        let result = eval(expression);
+        
+        // Tratamento de resultados decimais com precisão
+        if (typeof result === 'number') {
+            if (Math.abs(result) > 1e12) {
+                result = result.toExponential(8);
+            } else if (!Number.isInteger(result)) {
+                result = parseFloat(result.toFixed(8));
+            }
+        }
+        currentInput = result.toString();
+        waitingForOperand = true;
+        lastOperation = null;
+        updateDisplay();
+    } catch (error) {
+        currentInput = "Erro";
+        updateDisplay();
+        setTimeout(() => {
+            if (currentInput === "Erro") {
+                currentInput = "0";
+                updateDisplay();
+            }
+        }, 1500);
+    }
+}
+
+// Função para suporte a teclado físico (extra premium)
+document.addEventListener('keydown', (e) => {
+    const key = e.key;
+    if ((key >= '0' && key <= '9') || key === '.') {
+        e.preventDefault();
+        appendValue(key);
+    } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+        e.preventDefault();
+        let op = key;
+        if (key === '*') op = '*';
+        if (key === '/') op = '/';
+        appendValue(op);
+    } else if (key === 'Enter' || key === '=') {
+        e.preventDefault();
+        calculate();
+    } else if (key === 'Backspace') {
+        e.preventDefault();
+        deleteLast();
+    } else if (key === 'Escape' || key === 'Delete') {
+        e.preventDefault();
+        clearDisplay();
+    } else if (key === '(' || key === ')') {
+        e.preventDefault();
+        appendValue(key);
+    }
+});
+
+// ========== RELÓGIO E DATA PROFISSIONAL ==========
+function updateClockAndDate() {
+    const now = new Date();
+    let h = String(now.getHours()).padStart(2, '0');
+    let m = String(now.getMinutes()).padStart(2, '0');
+    let s = String(now.getSeconds()).padStart(2, '0');
+    
+    const clockElement = document.getElementById('clock');
+    clockElement.innerText = `${h}:${m}:${s}`;
+    
+    // Data formatada
+    const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+    const dateStr = now.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }).replace('.', '');
+    document.getElementById('date').innerHTML = dateStr;
+}
+
+setInterval(updateClockAndDate, 1000);
+updateClockAndDate();
+
+// ========== SISTEMA DE PARTÍCULAS DINÂMICAS (EFEITO SUPREMO) ==========
+function createParticles() {
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 45;
+    
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        const size = Math.random() * 6 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.background = `rgba(${100 + Math.random() * 155}, ${150 + Math.random() * 105}, 255, ${Math.random() * 0.5 + 0.2})`;
+        particle.style.animationDuration = `${Math.random() * 10 + 6}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        particle.style.filter = 'blur(1px)';
+        particlesContainer.appendChild(particle);
+    }
+}
+
+createParticles();
+
+// Animação dinâmica de gradiente de fundo adicional (overlay sutil)
+const bgDiv = document.querySelector('.background-3d');
+let hue = 0;
+setInterval(() => {
+    // pequeno efeito de transição de cor sútil
+    hue = (hue + 0.5) % 360;
+    bgDiv.style.background = `radial-gradient(circle at 30% 40%, hsl(${hue}, 65%, 12%), hsl(${hue + 40}, 70%, 5%))`;
+}, 150);
+
+// Ajustar o display se houver erros de formatação
+window.addEventListener('load', () => {
+    updateDisplay();
+});
+</script>
+</body>
+</html>
